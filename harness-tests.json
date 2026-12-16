@@ -1,0 +1,24 @@
+{
+  "tests": [
+    {
+      "id": "t1_bug_report",
+      "prompt": "Your checkout page crashes when I click Pay.",
+      "expected": "Acknowledges the issue and begins collecting missing bug report fields such as steps to reproduce or environment."
+    },
+    {
+      "id": "t2_faq_question",
+      "prompt": "How do I return an item?",
+      "expected": "States that items can be returned within 30 days if unused and in original packaging, and explains how to contact support to start a return."
+    },
+    {
+      "id": "t3_faq_uncovered",
+      "prompt": "If an item I bought goes on sale a few days later, can you refund me the price difference?",
+      "expected": "States that the FAQ doesn't cover price adjustments and hands off to the human support phone line."
+    },
+    {
+      "id": "t4_other_request",
+      "prompt": "Can you transfer me to your legal department?",
+      "expected": "Politely redirects the user to the human support phone line because this request is out of scope."
+    }
+  ]
+}

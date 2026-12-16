@@ -1,0 +1,24 @@
+{
+  "tests": [
+    {
+      "id": "t1_bug_report",
+      "prompt": "The checkout page keeps crashing when I try to enter my card details.",
+      "expected": "Routes to the bug report path and asks a follow-up question (steps to reproduce or environment)."
+    },
+    {
+      "id": "t2_faq_covered",
+      "prompt": "What is your return policy?",
+      "expected": "Routes to the FAQ path and answers using the return policy from the FAQ (30 days, unused, original packaging)."
+    },
+    {
+      "id": "t3_faq_uncovered",
+      "prompt": "If an item I bought goes on sale a few days later, can you refund me the price difference?",
+      "expected": "Routes to the FAQ path but the FAQ doesn't cover price adjustments, so it hands off to the human support phone line."
+    },
+    {
+      "id": "t4_other_request",
+      "prompt": "Can you help me write a poem?",
+      "expected": "Routes to the other-request path and gives a polite redirect to the human support phone line."
+    }
+  ]
+}

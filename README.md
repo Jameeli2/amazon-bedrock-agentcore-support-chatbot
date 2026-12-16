@@ -2,10 +2,10 @@
 
 ### Intelligent Customer Support | AWS Generative AI Portfolio
 
-https://img.shields.io/badge/AWS-Amazon_Bedrock-orange
-https://img.shields.io/badge/Python-3.x-blue
-https://img.shields.io/badge/Generative_AI-AgentCore-green
-https://img.shields.io/badge/License-MIT-yellow
+![AWS](https://img.shields.io/badge/AWS-Amazon_Bedrock-orange)
+![Python](https://img.shields.io/badge/Python-3.x-blue)
+![Generative AI](https://img.shields.io/badge/Generative_AI-AgentCore-green)
+![MIT Licence](https://img.shields.io/badge/License-MIT-yellow)
 
 ## 📌 Project Overview
 
@@ -173,13 +173,13 @@ This allows customers to provide technical information gradually during bug-repo
 
 ### 1. Automated Bug Reporting
 
-The chatbot collects technical details through conversation and invokes the bug-report tool after receiving the required information.
+The chatbot collects technical details through conversation and invokes the bug-report tool after receiving all required information.
 
 bug-report-transcript.png
 
 ### 2. DynamoDB Ticket Storage
 
-Successful bug reports are persisted in Amazon DynamoDB for tracking and follow-up.
+Successful bug reports are stored in Amazon DynamoDB for tracking and follow-up.
 
 DynamoB_Evidence_screenshot.png
 
@@ -191,7 +191,7 @@ covered_question_response.png
 
 ### 4. Unsupported FAQ Question
 
-When the requested information is unavailable in the FAQ, the chatbot redirects the customer to human support.
+When information is unavailable in the FAQ, the chatbot redirects the customer to human support.
 
 uncovered_question_response.png
 
@@ -203,7 +203,7 @@ other_request_response.png
 
 ### 6. Amazon Bedrock Evaluation Results
 
-The chatbot was evaluated using Amazon Bedrock Evaluations.
+The chatbot achieved an average correctness score of 0.88 across four evaluation scenarios.
 
 bedrock_eval_results.png
 

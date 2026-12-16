@@ -7,7 +7,6 @@ https://img.shields.io/badge/Python-3.x-blue
 https://img.shields.io/badge/Generative_AI-AgentCore-green
 https://img.shields.io/badge/License-MIT-yellow
 
-
 ## 📌 Project Overview
 
 This project demonstrates the development of an AI-powered customer support chatbot using Amazon Bedrock AgentCore, AWS Lambda, Amazon DynamoDB and Amazon Bedrock Evaluations.

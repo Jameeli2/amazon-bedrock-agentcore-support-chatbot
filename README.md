@@ -107,7 +107,34 @@ The solution required clear routing instructions and structured information coll
 
 Testing also highlighted the importance of evaluating AI responses rather than assuming that successful execution guarantees correct behaviour.
 
-## Future Improvements
+ ## Future Improvements
 
-- Add Amazon Bedrock Guardrails
-- Implement Retrieval-Augmented
+- Integrate Amazon Bedrock Guardrails for additional AI safety.
+- Implement Retrieval-Augmented Generation (RAG) using Amazon Bedrock Knowledge Bases.
+- Build a web-based customer support interface.
+- Add CloudWatch monitoring and operational dashboards.
+- Expand automated evaluations to include more edge cases and prompt injection tests.
+
+## Project Results
+
+This project demonstrates an end-to-end AWS Generative AI customer support solution.
+
+Key achievements:
+
+- Implemented three customer request routing paths.
+- Developed multi-turn bug-report collection.
+- Integrated Amazon Bedrock AgentCore Gateway with AWS Lambda.
+- Persisted customer bug reports in Amazon DynamoDB.
+- Evaluated chatbot responses using Amazon Bedrock Evaluations.
+- Achieved an average correctness score of 0.88 across four evaluation cases.
+
+## Author
+
+**Jameeli2**
+
+GitHub: https://github.com/Jameeli2
+
+## Acknowledgements
+
+Developed as part of the AWS AI and Machine Learning learning programme, using Amazon Bedrock AgentCore and related AWS services.
+

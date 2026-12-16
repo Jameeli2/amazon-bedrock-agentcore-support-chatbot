@@ -127,6 +127,37 @@ Key achievements:
 - Persisted customer bug reports in Amazon DynamoDB.
 - Evaluated chatbot responses using Amazon Bedrock Evaluations.
 - Achieved an average correctness score of 0.88 across four evaluation cases.
+## Project Demonstration
+
+### Automated Bug Reporting
+
+The chatbot collects bug details through conversation,
+creates a support ticket using AWS Lambda,
+and stores the ticket in Amazon DynamoDB.
+
+bug-report-transcript.png
+
+### DynamoDB Ticket Storage
+
+DynamoB_Evidence_screenshot.png
+
+### FAQ-Grounded Customer Support
+
+covered_question_response.png
+
+### Human Support Escalation
+
+uncovered_question_response.png
+
+other_request_response.png
+
+### Amazon Bedrock Evaluation Results
+
+The chatbot achieved an average correctness score of
+0.88 across four evaluation scenarios.
+
+bedrock_eval_results.png
+
 
 ## Author
 

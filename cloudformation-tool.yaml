@@ -1,0 +1,134 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  NovaMart bug report tool infrastructure for an Amazon Bedrock AgentCore Gateway
+  Lambda target. Provisions DynamoDB, Lambda and least-privilege IAM roles.
+
+Resources:
+  BugReportsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-bug-reports'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: ticketId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: ticketId
+          KeyType: HASH
+
+  LambdaExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: WriteBugReports
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: dynamodb:PutItem
+                Resource: !GetAtt BugReportsTable.Arn
+
+  CreateBugReportFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-create-bug-report'
+      Runtime: python3.12
+      Handler: index.lambda_handler
+      Timeout: 15
+      Role: !GetAtt LambdaExecutionRole.Arn
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref BugReportsTable
+      Code:
+        ZipFile: |
+          import logging
+          import os
+          import uuid
+          from datetime import datetime, timezone
+          import boto3
+
+          logger = logging.getLogger(__name__)
+          logger.setLevel(logging.INFO)
+          REQUIRED_FIELDS = ('description', 'stepsToReproduce', 'environment')
+
+          def lambda_handler(event, context):
+              if not isinstance(event, dict):
+                  return {'error': 'invalid_request', 'message': 'Expected a JSON object.'}
+
+              details = {}
+              for field in REQUIRED_FIELDS:
+                  value = event.get(field)
+                  if not isinstance(value, str) or not value.strip():
+                      return {
+                          'error': 'missing_or_invalid_field',
+                          'field': field,
+                          'message': f'Provide a non-empty {field} string.',
+                      }
+                  details[field] = value.strip()
+
+              ticket_id = str(uuid.uuid4())
+              item = {
+                  'ticketId': ticket_id,
+                  **details,
+                  'status': 'OPEN',
+                  'createdAt': datetime.now(timezone.utc).isoformat(),
+              }
+              try:
+                  boto3.resource('dynamodb').Table(os.environ['TABLE_NAME']).put_item(Item=item)
+              except Exception:
+                  logger.exception('Failed to save bug report %s', ticket_id)
+                  return {'error': 'storage_failed', 'message': 'Unable to create a ticket right now.'}
+              logger.info('Created bug report %s', ticket_id)
+              return {'ticketId': ticket_id, 'status': 'OPEN'}
+
+  GatewayExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: bedrock-agentcore.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: InvokeBugReportLambda
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt CreateBugReportFunction.Arn
+
+  GatewayInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt CreateBugReportFunction.Arn
+      Action: lambda:InvokeFunction
+      Principal: !GetAtt GatewayExecutionRole.Arn
+
+Outputs:
+  BugReportsTableName:
+    Description: DynamoDB bug report table name
+    Value: !Ref BugReportsTable
+  BugReportsTableArn:
+    Description: ARN of the bug reports DynamoDB table
+    Value: !GetAtt BugReportsTable.Arn
+  LambdaFunctionArn:
+    Description: ARN of the create-bug-report Lambda function
+    Value: !GetAtt CreateBugReportFunction.Arn
+  LambdaExecutionRoleArn:
+    Description: ARN of the Lambda execution IAM role
+    Value: !GetAtt LambdaExecutionRole.Arn
+  GatewayRoleArn:
+    Description: IAM role for the AgentCore Gateway to invoke the Lambda target
+    Value: !GetAtt GatewayExecutionRole.Arn

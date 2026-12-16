@@ -1,0 +1,5 @@
+# NovaMart AI Customer Support portfolio
+# AWS SDK for Python. Boto3 installs compatible botocore,
+# jmespath, s3transfer, python-dateutil and urllib3 dependencies.
+# AgentCore managed-harness API support requires the newer SDK family.
+boto3>=1.43.0,<2.0

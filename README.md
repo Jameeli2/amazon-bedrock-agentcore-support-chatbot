@@ -175,37 +175,37 @@ This allows customers to provide technical information gradually during bug-repo
 
 The chatbot collects technical details through conversation and invokes the bug-report tool after receiving all required information.
 
-bug-report-transcript.png
+![Bug Report Transcript](./bug-report-transcript.png)
 
 ### 2. DynamoDB Ticket Storage
 
 Successful bug reports are stored in Amazon DynamoDB for tracking and follow-up.
 
-DynamoB_Evidence_screenshot.png
+![DynamoDB Evidence](./DynamoB_Evidence_screenshot.png)
 
 ### 3. FAQ-Grounded Customer Support
 
 The chatbot responds to supported questions using the embedded FAQ documentation.
 
-covered_question_response.png
+![FAQ Customer Support](./covered_question_response.png)
 
 ### 4. Unsupported FAQ Question
 
 When information is unavailable in the FAQ, the chatbot redirects the customer to human support.
 
-uncovered_question_response.png
+![Unsupported FAQ Question](./uncovered_question_response.png)
 
 ### 5. Out-of-Scope Request
 
 Requests outside the supported categories receive a polite human-support referral.
 
-other_request_response.png
+![Human Support Escalation](./other_request_response.png)
 
 ### 6. Amazon Bedrock Evaluation Results
 
 The chatbot achieved an average correctness score of 0.88 across four evaluation scenarios.
 
-bedrock_eval_results.png
+![Bedrock Evaluation Results](./bedrock_eval_results.png)
 
 ---
 

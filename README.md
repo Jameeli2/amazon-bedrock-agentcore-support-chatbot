@@ -1,62 +1,152 @@
-# AI Customer Support Chatbot with Amazon Bedrock AgentCore
+# 🤖 AI Customer Support Chatbot with Amazon Bedrock AgentCore
 
 ### Intelligent Customer Support | AWS Generative AI Portfolio
 
-An AI-powered customer support chatbot built using Amazon Bedrock AgentCore, AWS Lambda, DynamoDB, and Amazon Bedrock Evaluations.
+https://img.shields.io/badge/AWS-Amazon_Bedrock-orange
+https://img.shields.io/badge/Python-3.x-blue
+https://img.shields.io/badge/Generative_AI-AgentCore-green
+https://img.shields.io/badge/License-MIT-yellow
 
-The solution automates customer enquiries, collects bug reports, provides FAQ-grounded answers, and escalates unsupported requests to human support.
+## 📌 Project Overview
 
-## Project Overview
+This project demonstrates the development of an AI-powered customer support chatbot using Amazon Bedrock AgentCore, AWS Lambda, Amazon DynamoDB and Amazon Bedrock Evaluations.
 
-This project demonstrates how generative AI can automate customer support workflows using prompt engineering, stateful conversations, and AWS serverless services.
+The solution automates customer enquiries, collects technical bug reports, provides FAQ-grounded responses and redirects unsupported requests to human customer support.
 
-The chatbot identifies three categories of customer requests:
+The project showcases practical experience in:
 
-1. Bug reports
-2. Platform and FAQ questions
-3. Other requests requiring human assistance
+- Generative AI application development
+- Prompt engineering
+- Intelligent request routing
+- Stateful conversational AI
+- AWS serverless architecture
+- AI agent tool integration
+- Automated AI evaluation
 
-## Architecture
+---
 
-The solution uses the following AWS services:
+## 🎯 Business Problem
 
-- Amazon Bedrock AgentCore Managed Harness
-- Amazon Bedrock AgentCore Gateway
-- Amazon Nova Pro
-- AWS Lambda
-- Amazon DynamoDB
-- Amazon Bedrock Evaluations
-- AWS CloudFormation
+E-commerce businesses receive numerous customer enquiries about orders, payments, shipping, returns and technical problems.
 
-### Bug Reporting Workflow
+Manually processing these requests can lead to:
+
+- Slow response times
+- Inconsistent customer experiences
+- Increased support workload
+- Delayed technical issue reporting
+- Difficulty tracking customer-reported bugs
+
+### Proposed Solution
+
+An AI-powered customer support assistant that automatically identifies customer intent and selects the appropriate workflow.
+
+The chatbot supports three primary request categories:
+
+1. **Bug Reports:** Collect technical details and create support tickets.
+2. **Platform Questions:** Answer customer enquiries using an embedded FAQ.
+3. **Other Requests:** Redirect unsupported enquiries to human support.
+
+---
+
+## 🏗️ System Architecture
+
+The solution uses Amazon Bedrock AgentCore Managed Harness to manage conversations and execute the chatbot's system instructions.
+
+### Architecture Flow
+
+**Customer Request**
+
+↓
+
+**Amazon Bedrock AgentCore Managed Harness**
+
+↓
+
+**AI-Powered Request Classification**
+
+↓
+
+**Selected Customer Support Workflow**
+
+### Workflow 1: Bug Reporting
 
 Customer Request
-→ AgentCore Managed Harness
+
 → Multi-turn Information Collection
-→ AgentCore Gateway
+
+→ Amazon Bedrock AgentCore Gateway
+
 → AWS Lambda
-→ DynamoDB Ticket Storage
+
+→ Amazon DynamoDB
+
 → Ticket Confirmation
 
-## Key Features
+### Workflow 2: FAQ Support
+
+Customer Question
+
+→ Intent Identification
+
+→ Embedded FAQ Knowledge
+
+→ Grounded Customer Response
+
+### Workflow 3: Human Escalation
+
+Unsupported Customer Request
+
+→ Request Classification
+
+→ Human Support Referral
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Amazon Bedrock AgentCore | Managed AI agent execution |
+| Amazon Nova Pro | Foundation model |
+| AgentCore Gateway | AI agent tool integration |
+| AWS Lambda | Serverless bug-report processing |
+| Amazon DynamoDB | Bug-report ticket storage |
+| Amazon Bedrock Evaluations | Automated response evaluation |
+| AWS CloudFormation | Infrastructure provisioning |
+| Python | Application and automation scripts |
+| JSON | Test cases and evaluation datasets |
+| GitHub | Source code and portfolio documentation |
+
+---
+
+## 🚀 Key Features
 
 ### 1. Intelligent Request Routing
 
-Uses a structured system prompt to classify incoming customer messages and select the appropriate support workflow.
+The chatbot uses a structured system prompt to classify customer messages into three mutually exclusive categories.
+
+This enables the assistant to select the appropriate workflow without requiring a separate classification service.
 
 ### 2. Automated Bug Reporting
 
-Collects:
+The chatbot collects three essential pieces of information:
 
 - Bug description
-- Steps to reproduce
-- Device, operating system or browser information
+- Steps to reproduce the problem
+- Customer environment, including browser, operating system or device
 
-Once all information is available, the chatbot invokes the `bugreports___create_bug_report` tool.
+The assistant asks follow-up questions when information is missing.
 
-### 3. FAQ-Grounded Responses
+Once all required details are collected, it invokes:
 
-Answers customer questions about:
+`bugreports___create_bug_report`
+
+The tool creates a support ticket through AWS Lambda and stores the information in Amazon DynamoDB.
+
+### 3. FAQ-Grounded Customer Support
+
+The chatbot answers supported customer questions about:
 
 - Orders
 - Shipping
@@ -65,107 +155,251 @@ Answers customer questions about:
 
 Responses are grounded in the provided FAQ documentation.
 
+If the FAQ does not contain sufficient information, the chatbot redirects the customer to human support instead of inventing an answer.
+
 ### 4. Human Support Escalation
 
-Requests outside the chatbot's supported scope are politely redirected to human customer support.
+Requests outside the chatbot's supported categories are politely redirected to a human support representative.
 
 ### 5. Stateful Conversations
 
-Maintains conversation context across multiple messages, allowing customers to provide bug-report details gradually.
+The AgentCore Managed Harness maintains conversation context across multiple messages.
 
-## Testing and Evaluation
+This allows customers to provide technical information gradually during bug-report collection.
 
-The solution was tested using Amazon Bedrock Evaluations with an LLM-as-a-judge approach.
+---
 
-**Evaluation results:**
+## 📸 Project Demonstration
 
-- Evaluation job: `bug-report-eval-run-2`
-- Test cases: 4
-- Average correctness score: 0.88
-- Evaluation model: Amazon Nova Pro
+### 1. Automated Bug Reporting
 
-The evaluation assessed response quality across different customer-support scenarios.
-
-## Technical Skills Demonstrated
-
-- Generative AI application development
-- Prompt engineering
-- AWS serverless architecture
-- AgentCore Gateway integration
-- AWS Lambda development
-- DynamoDB integration
-- Conversational AI
-- Automated LLM evaluation
-- AWS CloudFormation
-- AI workflow orchestration
-
-## Challenges and Lessons Learned
-
-One major challenge was designing a system prompt that reliably distinguished bug reports from general customer questions.
-
-The solution required clear routing instructions and structured information collection before invoking backend tools.
-
-Testing also highlighted the importance of evaluating AI responses rather than assuming that successful execution guarantees correct behaviour.
-
- ## Future Improvements
-
-- Integrate Amazon Bedrock Guardrails for additional AI safety.
-- Implement Retrieval-Augmented Generation (RAG) using Amazon Bedrock Knowledge Bases.
-- Build a web-based customer support interface.
-- Add CloudWatch monitoring and operational dashboards.
-- Expand automated evaluations to include more edge cases and prompt injection tests.
-
-## Project Results
-
-This project demonstrates an end-to-end AWS Generative AI customer support solution.
-
-Key achievements:
-
-- Implemented three customer request routing paths.
-- Developed multi-turn bug-report collection.
-- Integrated Amazon Bedrock AgentCore Gateway with AWS Lambda.
-- Persisted customer bug reports in Amazon DynamoDB.
-- Evaluated chatbot responses using Amazon Bedrock Evaluations.
-- Achieved an average correctness score of 0.88 across four evaluation cases.
-## Project Demonstration
-
-### Automated Bug Reporting
-
-The chatbot collects bug details through conversation,
-creates a support ticket using AWS Lambda,
-and stores the ticket in Amazon DynamoDB.
+The chatbot collects technical details through conversation and invokes the bug-report tool after receiving the required information.
 
 bug-report-transcript.png
 
-### DynamoDB Ticket Storage
+### 2. DynamoDB Ticket Storage
+
+Successful bug reports are persisted in Amazon DynamoDB for tracking and follow-up.
 
 DynamoB_Evidence_screenshot.png
 
-### FAQ-Grounded Customer Support
+### 3. FAQ-Grounded Customer Support
+
+The chatbot responds to supported questions using the embedded FAQ documentation.
 
 covered_question_response.png
 
-### Human Support Escalation
+### 4. Unsupported FAQ Question
+
+When the requested information is unavailable in the FAQ, the chatbot redirects the customer to human support.
 
 uncovered_question_response.png
 
+### 5. Out-of-Scope Request
+
+Requests outside the supported categories receive a polite human-support referral.
+
 other_request_response.png
 
-### Amazon Bedrock Evaluation Results
+### 6. Amazon Bedrock Evaluation Results
 
-The chatbot achieved an average correctness score of
-0.88 across four evaluation scenarios.
+The chatbot was evaluated using Amazon Bedrock Evaluations.
 
 bedrock_eval_results.png
 
+---
 
-## Author
+## 📊 Testing and Evaluation
+
+The solution was tested using Amazon Bedrock Evaluations with an LLM-as-a-judge approach.
+
+### Evaluation Summary
+
+| Metric | Result |
+|--------|--------|
+| Evaluation Job | bug-report-eval-run-2 |
+| Test Cases | 4 |
+| Average Correctness | 0.88 |
+| Evaluation Model | Amazon Nova Pro |
+| Evaluation Method | LLM-as-a-Judge |
+
+### Test Scenarios
+
+The evaluation covered:
+
+1. Bug-report handling
+2. FAQ-covered customer questions
+3. FAQ-uncovered customer questions
+4. Out-of-scope requests
+
+### Evaluation Files
+
+The repository includes:
+
+- `harness-tests.json`
+- `flow-tests.json`
+- `output_eval_dataset.jsonl`
+- `evaluation-observations.txt`
+
+These files document the test scenarios, generated responses and evaluation findings.
+
+### Key Evaluation Insight
+
+The evaluation process demonstrated the importance of testing AI responses for correctness rather than relying solely on successful application execution.
+
+---
+
+## 💻 Technical Skills Demonstrated
+
+### Generative AI
+
+- Prompt engineering
+- AI agent orchestration
+- Conversational AI
+- Intent classification
+- Multi-turn information gathering
+- Grounded response generation
+
+### AWS Cloud Engineering
+
+- Amazon Bedrock AgentCore
+- AgentCore Gateway
+- AWS Lambda
+- Amazon DynamoDB
+- AWS CloudFormation
+- Amazon Bedrock Evaluations
+
+### Software Engineering
+
+- Python
+- JSON
+- API and tool integration
+- Automated testing
+- Error handling
+- Git and GitHub
+- Technical documentation
+
+---
+
+## 🧠 Challenges and Lessons Learned
+
+### Challenge 1: Reliable Request Classification
+
+One of the main challenges was designing a system prompt that consistently distinguished technical bug reports from general customer questions.
+
+**Solution:**
+
+I implemented explicit routing instructions defining the three supported request categories.
+
+### Challenge 2: Multi-Turn Bug Reporting
+
+Customers do not always provide complete technical information in their first message.
+
+**Solution:**
+
+I designed the chatbot to collect missing information through follow-up questions before invoking the bug-report tool.
+
+### Challenge 3: AI Response Evaluation
+
+Successful execution does not automatically guarantee a correct or useful response.
+
+**Solution:**
+
+I developed test scenarios covering the supported request categories and evaluated the generated responses using Amazon Bedrock Evaluations.
+
+The evaluation achieved an average correctness score of 0.88 across four test cases.
+
+---
+
+## 🔐 Security and Production Considerations
+
+The project demonstrates a working AI support prototype.
+
+For production deployment, additional considerations include:
+
+- Least-privilege IAM permissions
+- Secure management of AWS credentials
+- Customer information protection
+- Input validation
+- Monitoring and logging
+- Prompt injection resistance
+- Error handling
+- Cost monitoring
+
+AWS credentials and private configuration files should never be committed to public repositories.
+
+---
+
+## 🔮 Future Improvements
+
+Potential enhancements include:
+
+- Integrating Amazon Bedrock Guardrails
+- Implementing Retrieval-Augmented Generation using Amazon Bedrock Knowledge Bases
+- Building a web-based customer support interface
+- Adding CloudWatch monitoring dashboards
+- Expanding automated evaluation scenarios
+- Improving prompt injection resistance
+- Introducing customer authentication
+- Supporting additional customer service workflows
+
+---
+
+## 📁 Repository Contents
+
+The repository contains:
+
+- `README.md` — Project documentation
+- `system_prompt.txt` — AI chatbot system instructions
+- `online_shop_faq.md` — FAQ knowledge document
+- `harness-tests.json` — AgentCore test scenarios
+- `flow-tests.json` — Additional routing test scenarios
+- `output_eval_dataset.jsonl` — Evaluation dataset
+- `evaluation-observations.txt` — Evaluation findings
+- Project screenshots — Implementation and testing evidence
+
+---
+
+## 🏆 Project Outcomes
+
+This project demonstrates an end-to-end AI customer support prototype built with AWS generative AI and serverless technologies.
+
+### Key Achievements
+
+✅ Implemented intelligent customer request routing
+
+✅ Developed multi-turn bug-report collection
+
+✅ Integrated AgentCore Gateway with AWS Lambda
+
+✅ Stored support tickets in Amazon DynamoDB
+
+✅ Implemented FAQ-grounded responses
+
+✅ Added human support escalation
+
+✅ Developed automated evaluation scenarios
+
+✅ Achieved an average correctness score of 0.88
+
+---
+
+## 👨‍💻 Author
 
 **Jameeli2**
 
-GitHub: https://github.com/Jameeli2
+AWS AI and Machine Learning Practitioner
 
-## Acknowledgements
+**GitHub:** https://github.com/Jameeli2
 
-Developed as part of the AWS AI and Machine Learning learning programme, using Amazon Bedrock AgentCore and related AWS services.
+---
 
+## 📚 Acknowledgements
+
+Developed as part of the AWS AI and Machine Learning learning programme.
+
+The project provided hands-on experience with Amazon Bedrock AgentCore, serverless architectures, prompt engineering and automated evaluation of generative AI applications.
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository and its implementation evidence.
